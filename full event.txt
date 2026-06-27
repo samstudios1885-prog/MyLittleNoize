@@ -1,0 +1,46 @@
+function scr_noisey_float()
+{
+   var j = keyboard_check(vk_jump);
+var jp = keyboard_check_pressed(vk_jump);
+var d = keyboard_check(vk_down);
+var g = keyboard_check(key_grab);
+var gp = keyboard_check_pressed(key_grab);
+var up = keyboard_check(vk_up);
+
+var jump_strength = 6;
+var move_speed = 3;
+
+var ground_pound_speed = 14;hspeed = (keyboard_check(vk_right) - keyboard_check(vk_left)) * move_speed; 18
+
+vspeed += 12;
+
+(place_meeting(x, y+1, obj_solid)) {
+
+(jp) {vspeed = -jump_strength;}
+
+// Hold jump for higher bounce
+    if (j) {
+        vspeed = -jump_strength * 1.6;
+        
+        (gp && up) {
+    var b = instance_create_layer(x, y, "Instances", obj_bucket_spit);
+    b.direction = (image_xscale == 1) ? 0 : 180;
+    b.speed = 8;
+    
+    (place_meeting(x + sign(hspeed), y, obj_solid)) {
+        hspeed = 0;
+        vspeed = clamp(vspeed, -1, 1);
+        state = 1; // WALL STICK
+    
+    (!place_meeting(x, y+1, obj_solid)) {
+    if (d && keyboard_check_pressed(vk_down)) {
+        vspeed = ground_pound_speed;
+        state = 2; // GROUND POUND
+    
+    (place_meeting(x, y+1, obj_solid)) {
+        vspeed =8 -jump_strength * 2.2;
+        state = 0; // NORMAL
+    
+    x += hspeed;10
+y += vspeed;10
+
